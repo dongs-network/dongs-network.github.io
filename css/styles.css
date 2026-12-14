@@ -211,7 +211,15 @@ a:focus-visible, button:focus-visible, select:focus-visible, .project:focus-visi
 }
 .btn:hover { filter: brightness(1.08); transform: translateY(-2px); }
 .btn svg { width: 18px; height: 18px; }
-.view-btn[href="#"] { display: none; } /* no repo yet → button hidden */
+.view-btn[href="#"] { display: none; } /* href="#" → button hidden */
+/* Disabled button (no repo yet): greyed out in the card's own text color, so it works
+   in light and dark mode. Not clickable, no hover lift. */
+.btn[aria-disabled="true"] {
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+  color: color-mix(in srgb, var(--text) 55%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--text) 30%, transparent);
+  cursor: not-allowed; pointer-events: none; filter: none; transform: none;
+}
 
 /* Featured spot */
 .featured-slot .project { border-radius: 20px; box-shadow: 0 16px 40px rgba(0, 0, 0, .08); animation: pop .35s ease; }
