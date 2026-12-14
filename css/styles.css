@@ -1,0 +1,379 @@
+/* ============================================================
+   KENJI JUMALON — PORTFOLIO STYLES (v3)
+   ------------------------------------------------------------
+   1. Colors              ← edit hex values here
+   2. Base
+   3. Navigation
+   4. Sections (home / about me, projects, interests, contact hero)
+   5. Footer
+   6. Phone / small screens
+   ============================================================ */
+
+
+/* ============================================================
+   1. COLORS: Riviera & Taxi
+   Riviera Blue #2F86C8 (60% page) / Mariner Navy #1F2F55 (30% nav, cards, footer)
+   / Taxi Yellow #FFD100 (10% buttons, logo, highlights).
+   To change a color, change the hex value here. Nothing else needs to change.
+
+   Variable guide:
+     --bg           page background
+     --surface      cards and the Interests band
+     --text         main text
+     --muted        secondary text
+     --border       card and divider lines
+     --nav-bg       nav bar, footer, contact hero
+     --nav-text     text on --nav-bg
+     --accent       buttons, logo box
+     --on-accent    text on top of --accent
+     --accent-ink   accent used for text and icons
+     --accent-soft  pale accent for tags and icon backgrounds
+
+   Two versions: DARK (default, your exact palette) and LIGHT. The ☀ / ☾ button switches them.
+   ============================================================ */
+
+/* DARK mode (default): the exact Riviera & Taxi palette */
+:root, [data-mode="dark"] {
+  --bg: #2F86C8; --surface: #1F2F55; --text: #FFFFFF; --muted: #C9D6EA; --border: #2A3E6E;
+  --nav-bg: #1F2F55; --nav-text: #FFFFFF;
+  --accent: #FFD100; --on-accent: #1F2F55; --accent-ink: #FFD100; --accent-soft: rgba(255, 209, 0, .18);
+}
+/* Dark: text sitting straight on the blue page is near-black, because white or navy
+   on this blue is below the 4.5:1 reading standard… */
+html:not([data-mode="light"]) main > section:not(.band):not(.contact-hero) {
+  --text: #000814; --muted: #0B1730; --accent-ink: #000814;
+}
+/* …and light text again inside navy cards and buttons */
+html:not([data-mode="light"]) .project,
+html:not([data-mode="light"]) .icon-link {
+  --text: #FFFFFF; --muted: #C9D6EA; --accent-ink: #FFD100;
+}
+html:not([data-mode="light"]) .band .interest { background: #17244A; }
+html:not([data-mode="light"]) .band .under-construction {
+  background: repeating-linear-gradient(-45deg, rgba(255, 209, 0, .35) 0 18px, #1F2F55 18px 36px);
+}
+html:not([data-mode="light"]) .band .under-construction span { background: #FFD100; color: #1F2F55; }
+
+/* LIGHT mode: same three colors on a pale blue page. Navy nav and footer, yellow buttons.
+   Yellow text is unreadable on light backgrounds, so text accents use Riviera Blue, darkened. */
+[data-mode="light"] {
+  --bg: #EEF4FA; --surface: #FFFFFF; --text: #1F2F55; --muted: #4A5878; --border: #C9D8EA;
+  --nav-bg: #1F2F55; --nav-text: #FFFFFF;
+  --accent: #FFD100; --on-accent: #1F2F55; --accent-ink: #1F5F96; --accent-soft: rgba(255, 209, 0, .28);
+}
+
+
+/* ============================================================
+   2. BASE
+   ============================================================ */
+:root {
+  --nav-height: 68px;
+  --radius: 16px;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Poppins", "Inter", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; font-family: var(--font-body); font-size: 17px; line-height: 1.6;
+  background: var(--bg); color: var(--text);
+  transition: background .25s, color .25s;
+}
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0; }
+a { color: var(--accent-ink); }
+img { max-width: 100%; display: block; }
+
+/* Line icons */
+svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Solid brand logos (GitHub, LinkedIn) */
+svg.brand-icon { fill: currentColor; stroke: none; }
+
+.container { width: min(1120px, 100% - 40px); margin-inline: auto; }
+
+section { padding: 80px 0; scroll-margin-top: var(--nav-height); color: var(--text); }
+.band { background: var(--surface); border-block: 1px solid var(--border); }
+.section-title { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 12px; }
+.section-intro { color: var(--muted); max-width: 70ch; margin: 0 0 32px; }
+.prose { max-width: 75ch; margin: 0 0 1em; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 100;
+  background: var(--accent); color: var(--on-accent);
+  padding: 10px 16px; border-radius: 8px; font-weight: 600; text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+a:focus-visible, button:focus-visible, select:focus-visible, .project:focus-visible, .interest:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 3px;
+}
+
+
+/* ============================================================
+   3. NAVIGATION
+   ============================================================ */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--nav-bg); color: var(--nav-text);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .15);
+}
+.nav-inner { display: flex; align-items: center; gap: 24px; height: var(--nav-height); }
+.brand { display: flex; align-items: center; text-decoration: none; }
+.brand-mark {
+  width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center;
+  background: var(--accent); color: var(--on-accent);
+  font-family: var(--font-head); font-weight: 700; font-size: 1.15rem;
+}
+
+.nav-menu { display: flex; align-items: center; gap: 24px; margin-left: auto; }
+.nav-links { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
+.nav-links a {
+  color: var(--nav-text); text-decoration: none; font-weight: 500; opacity: .8;
+  padding-bottom: 4px; border-bottom: 2px solid transparent;
+  transition: opacity .2s, border-color .2s;
+}
+.nav-links a:hover { opacity: 1; }
+.nav-links a.active { opacity: 1; border-bottom-color: var(--accent); }
+
+/* Light / dark button */
+.mode-btn {
+  width: 42px; height: 42px; border-radius: 8px; cursor: pointer; font-size: 1.15rem;
+  display: grid; place-items: center; padding: 0; margin-left: 18px; color: var(--nav-text);
+  border: 1px solid color-mix(in srgb, var(--nav-text) 25%, transparent);
+  background: color-mix(in srgb, var(--nav-text) 8%, transparent);
+}
+.mode-btn:hover { background: color-mix(in srgb, var(--nav-text) 16%, transparent); }
+.hamburger {
+  display: none; border-radius: 8px; cursor: pointer; color: var(--nav-text);
+  border: 1px solid color-mix(in srgb, var(--nav-text) 25%, transparent);
+  background: color-mix(in srgb, var(--nav-text) 8%, transparent); margin-left: auto; width: 42px; height: 42px; padding: 0; font-size: 1.4rem; }
+
+
+/* ============================================================
+   4. SECTIONS
+   ============================================================ */
+
+/* ---------- Home ---------- */
+.profile { padding-top: 96px; }
+/* "About me" link lands at the same spot as "Home" */
+#about-me { scroll-margin-top: calc(var(--nav-height) + 96px); }
+.profile-grid { display: grid; grid-template-columns: 260px 1fr; gap: 56px; align-items: center; }
+.profile-photo {
+  width: 260px; aspect-ratio: 1; border-radius: 24px; overflow: hidden;
+  background: #fff; box-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+}
+.profile-photo img { width: 100%; height: 100%; object-fit: cover; }
+.eyebrow {
+  color: var(--accent-ink); font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; font-size: .85rem; margin: 0 0 8px;
+}
+.profile h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); }
+.profile .lead { color: var(--muted); font-size: 1.1rem; max-width: 60ch; margin: 16px 0 28px; }
+
+/* Icon-only link buttons */
+.contact-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.icon-link {
+  width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text);
+  transition: border-color .2s, transform .2s, color .2s;
+}
+.icon-link:hover { border-color: var(--accent); color: var(--accent-ink); transform: translateY(-2px); }
+.icon-link svg { width: 24px; height: 24px; }
+
+/* ---------- Projects ---------- */
+/* Shared project block. Drawings use "contain" on white so nothing gets cropped. */
+.project {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; display: flex; flex-direction: column; color: var(--text);
+}
+.project-image { display: block; background: #fff; }
+.project-image img { width: 100%; height: 100%; object-fit: contain; }
+.project-kind {
+  display: inline-block; color: var(--accent-ink); font-size: .78rem; font-weight: 600;
+  letter-spacing: .06em; text-transform: uppercase;
+}
+.project-desc { color: var(--muted); }
+
+/* Small tool tags */
+.tools { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.tools li {
+  font-size: .74rem; font-weight: 500; line-height: 1; padding: 6px 10px; border-radius: 6px;
+  background: var(--accent-soft); color: var(--text); border: 1px solid var(--border);
+}
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent); color: var(--on-accent);
+  padding: 12px 22px; border-radius: 10px; text-decoration: none; font-weight: 600;
+  border: 1px solid transparent; transition: filter .2s, transform .2s;
+}
+.btn:hover { filter: brightness(1.08); transform: translateY(-2px); }
+.btn svg { width: 18px; height: 18px; }
+.view-btn[href="#"] { display: none; } /* no repo yet → button hidden */
+
+/* Featured spot */
+.featured-slot .project { border-radius: 20px; box-shadow: 0 16px 40px rgba(0, 0, 0, .08); animation: pop .35s ease; }
+.featured-slot .project-image { aspect-ratio: 16 / 9; border-bottom: 1px solid var(--border); }
+.featured-slot .project-image:hover { cursor: zoom-in; }
+.featured-slot .project-body { padding: 32px 44px 40px; }
+.featured-slot h3 { font-size: 1.6rem; margin: 6px 0 10px; }
+.featured-slot .project-desc { margin: 0 0 18px; max-width: 80ch; }
+.featured-slot .tools { margin-bottom: 26px; }
+
+/* Cards */
+.grid { display: grid; gap: 24px; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); margin-top: 28px; }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+#projectGrid .project { cursor: pointer; transition: transform .2s, border-color .2s; animation: pop .35s ease; }
+#projectGrid .project:hover { transform: translateY(-4px); border-color: var(--accent); }
+#projectGrid .project-image { aspect-ratio: 16 / 10; pointer-events: none; border-bottom: 1px solid var(--border); }
+#projectGrid .project-body { padding: 18px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+#projectGrid h3 { font-size: 1.15rem; margin: 6px 0 6px; }
+#projectGrid .project-desc {
+  font-size: .92rem; margin: 0 0 14px;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+#projectGrid .view-btn { display: none; }
+@keyframes pop { from { opacity: .3; transform: scale(.985); } to { opacity: 1; transform: none; } }
+
+/* ---------- Interests ----------
+   Same idea as Projects, smaller: one featured interest + cards that swap in on click. */
+.interest {
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; display: flex; flex-direction: column; color: var(--text);
+}
+.interest h3 { font-size: 1.1rem; margin: 14px 0 6px; }
+.interest p { color: var(--muted); margin: 0; font-size: .95rem; }
+.interest-icon {
+  width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent-ink);
+}
+.interest-icon svg { width: 24px; height: 24px; }
+.interest-image { display: block; background: #fff; }
+.interest-image img { width: 100%; height: 100%; object-fit: contain; }
+.status {
+  display: inline-block; align-self: flex-start; margin-top: 12px;
+  font-size: .74rem; font-weight: 600; line-height: 1; padding: 6px 10px; border-radius: 6px;
+  background: var(--accent-soft); color: var(--text); border: 1px dashed var(--accent-ink);
+}
+/* Striped "under construction" panel (stands in for an image) */
+.under-construction {
+  display: grid; place-items: center;
+  background: repeating-linear-gradient(-45deg,
+    color-mix(in srgb, var(--accent) 22%, var(--surface)) 0 18px, var(--surface) 18px 36px);
+  border-bottom: 1px solid var(--border);
+}
+.under-construction span {
+  background: var(--nav-bg); color: var(--nav-text); font-family: var(--font-head); font-weight: 600;
+  padding: 8px 16px; border-radius: 8px; font-size: .95rem;
+}
+
+/* Featured interest: smaller than the featured project, image beside text */
+.interest-slot { max-width: 880px; }
+.interest-slot .interest {
+  flex-direction: row; border-radius: 18px; box-shadow: 0 12px 30px rgba(0, 0, 0, .07); animation: pop .35s ease;
+}
+.interest-slot .under-construction, .interest-slot .interest-image {
+  flex: 0 0 44%; min-height: 220px; border-bottom: 0; border-right: 1px solid var(--border);
+}
+.interest-slot .interest-body { padding: 28px 32px; align-self: center; display: flex; flex-direction: column; }
+.interest-slot h3 { font-size: 1.35rem; }
+
+/* Interest cards */
+#interestGrid { margin-top: 24px; }
+#interestGrid .interest { cursor: pointer; transition: transform .2s, border-color .2s; animation: pop .35s ease; }
+#interestGrid .interest:hover { transform: translateY(-4px); border-color: var(--accent); }
+#interestGrid .under-construction, #interestGrid .interest-image { aspect-ratio: 16 / 6; pointer-events: none; }
+#interestGrid .under-construction span { font-size: .78rem; padding: 5px 10px; }
+#interestGrid .interest-body { padding: 18px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+
+/* Project image strip (featured only) */
+.thumbs { display: none; }
+.featured-slot .thumbs { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 24px; }
+.thumb {
+  width: 96px; aspect-ratio: 16 / 11; padding: 0; border-radius: 8px; overflow: hidden; cursor: pointer;
+  background: #fff; border: 2px solid var(--border);
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.thumb:hover, .thumb[aria-current="true"] { border-color: var(--accent); }
+
+
+/* ---------- CONTACT HERO ----------
+   Background = the GA drawing under a tinted overlay in the theme's 30% color.
+   To change the picture, change the file name in url(...). */
+.contact-hero {
+  position: relative; padding: 120px 0; text-align: center; color: var(--nav-text);
+  background:
+    linear-gradient(color-mix(in srgb, var(--nav-bg) 90%, transparent), color-mix(in srgb, var(--nav-bg) 82%, transparent)),
+    url("../assets/images/ga-drawing.jpg") center / cover no-repeat;
+  border-top: 4px solid var(--accent);
+}
+.contact-inner { display: flex; flex-direction: column; align-items: center; }
+.contact-hero .section-title { font-size: clamp(2rem, 5vw, 3.2rem); }
+.contact-intro { max-width: 60ch; margin: 4px 0 36px; font-size: 1.1rem; opacity: .9; }
+.contact-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.contact-buttons .btn { padding: 14px 26px; font-size: 1rem; }
+.btn-ghost {
+  background: color-mix(in srgb, var(--nav-text) 10%, transparent); color: var(--nav-text);
+  border-color: color-mix(in srgb, var(--nav-text) 35%, transparent);
+}
+.btn-ghost:hover { border-color: var(--accent); }
+
+
+/* ============================================================
+   5. FOOTER (centered)
+   ============================================================ */
+footer { background: var(--nav-bg); color: var(--nav-text); padding: 32px 0; font-size: .92rem; border-top: 1px solid color-mix(in srgb, var(--nav-text) 12%, transparent); }
+.footer-inner { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+footer p { margin: 0; opacity: .85; }
+footer a { color: var(--nav-text); opacity: .85; text-decoration: none; }
+footer a:hover { opacity: 1; text-decoration: underline; }
+
+
+/* 404 page */
+.not-found { min-height: calc(100vh - var(--nav-height) - 80px); display: grid; place-items: center; text-align: center; }
+.not-found h1 { font-size: clamp(3rem, 10vw, 6rem); color: var(--accent-ink); }
+.not-found p { color: var(--muted); margin: 8px 0 28px; }
+
+
+/* ============================================================
+   6. PHONE / SMALL SCREENS
+   ============================================================ */
+@media (max-width: 1000px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 960px) {
+  .hamburger { display: grid; place-items: center; order: 2; margin-left: 8px; }
+  .mode-btn { order: 1; margin-left: auto; }
+  .nav-menu {
+    position: absolute; top: var(--nav-height); left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 18px;
+    background: var(--nav-bg); padding: 20px;
+    border-top: 1px solid color-mix(in srgb, var(--nav-text) 12%, transparent);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, .2);
+    display: none;
+  }
+  .nav-menu.open { display: flex; }
+  .nav-links { flex-direction: column; gap: 14px; }
+  .nav-links a { display: inline-block; }
+  }
+@media (max-width: 900px) {
+  .profile-grid { grid-template-columns: 1fr; gap: 32px; }
+  .profile-photo { width: 180px; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .featured-slot .project-body { padding: 24px 22px 28px; }
+  .interest-slot .interest { flex-direction: column; }
+  .interest-slot .under-construction, .interest-slot .interest-image { flex: none; min-height: 0; aspect-ratio: 16 / 7; border-right: 0; border-bottom: 1px solid var(--border); }
+  .interest-slot .interest-body { padding: 22px; align-self: stretch; }
+  section { padding: 60px 0; }
+  .contact-hero { padding: 80px 0; }
+}
+@media (max-width: 560px) {
+  .grid-4 { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

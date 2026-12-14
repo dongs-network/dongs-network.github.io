@@ -1,0 +1,593 @@
+<!doctype html>
+<!--
+  ============================================================
+  KENJI JUMALON — PORTFOLIO (final)
+  ============================================================
+  FILES
+    index.html      → page content (text, links, images)   ← you edit this most
+    css/styles.css  → colors, fonts, layout
+    js/main.js      → light/dark, phone menu, nav highlight, featured swap
+
+  HOW TO EDIT
+    - Search for "EDIT:"  → every text or link you need to change
+    - Search for "DRAFT"  → text Claude wrote for you to review or replace
+    - Full guide: INSTRUCTIONS.md
+  ============================================================
+-->
+<html lang="en" data-mode="dark">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+		<!-- EDIT: Browser tab title and the description Google shows in search results -->
+		<title>Kenji Jumalon | Steel Detailing Portfolio</title>
+		<meta
+			name="description"
+			content="Portfolio of Kenji Jumalon: structural steel detailing, Tekla Structures models, and shop drawings. Houston, Texas."
+		/>
+
+		<!-- Link preview (LinkedIn, texts, Slack). og:image needs a FULL web address after the site is live. -->
+		<meta
+			property="og:title"
+			content="Kenji Jumalon | Steel Detailing Portfolio"
+		/>
+		<meta
+			property="og:description"
+			content="Structural steel detailing: Tekla Structures models and shop drawings."
+		/>
+		<meta property="og:type" content="website" />
+		<!-- EDIT (after going live): <meta property="og:image" content="https://dongs-network.github.io/assets/images/model-3d.jpg"> -->
+
+		<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+
+		<!-- Fonts: Poppins (headings) + Inter (body) -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap"
+			rel="stylesheet"
+		/>
+
+		<!-- main.js loads in the head so a saved light/dark choice applies before the page appears -->
+		<link rel="stylesheet" href="css/styles.css" />
+		<script src="js/main.js"></script>
+	</head>
+
+	<body>
+		<a class="skip-link" href="#main">Skip to content</a>
+
+		<!-- ========================================================
+       NAVIGATION
+       Each link's href="#..." must match a section's id="..." below.
+       ======================================================== -->
+		<header class="nav">
+			<div class="container nav-inner">
+				<!-- Logo symbol only (name removed per design notes) -->
+				<a class="brand" href="#home" aria-label="Back to top">
+					<span class="brand-mark">K</span>
+				</a>
+
+				<button
+					class="hamburger"
+					id="menuBtn"
+					type="button"
+					aria-label="Open menu"
+					aria-expanded="false"
+					aria-controls="navMenu"
+				>
+					☰
+				</button>
+
+				<nav class="nav-menu" id="navMenu" aria-label="Main">
+					<ul class="nav-links">
+						<li><a href="#home">Home</a></li>
+						<li><a href="#projects">Projects</a></li>
+						<li><a href="#interests">Interests</a></li>
+						<li><a href="#about-me">About me</a></li>
+						<li><a href="#contact">Contact</a></li>
+					</ul>
+				</nav>
+
+				<!-- Light / dark switch. The default is set in js/main.js (DEFAULT_MODE). -->
+				<button
+					class="mode-btn"
+					id="modeBtn"
+					type="button"
+					aria-label="Switch to light mode"
+					title="Light mode"
+				>
+					☀
+				</button>
+			</div>
+		</header>
+
+		<main id="main">
+			<!-- ========================================================
+         1. HOME (landing hero)
+         ======================================================== -->
+			<section class="profile" id="home">
+				<div class="container profile-grid" id="about-me">
+					<!-- ASSET (optional): profile photo → assets/images/profile.jpg (square, ~600 x 600 px)
+             Until then, the 3D model image is shown. To use your photo, change the src below. -->
+					<div class="profile-photo">
+						<img src="assets/images/yellow-me.jpg" alt="Kenji Jumalon" />
+					</div>
+
+					<div>
+						<p class="eyebrow">Portfolio</p>
+						<h1>Kenji Jumalon</h1>
+						<!-- EDIT (DRAFT): your 1–2 sentence description -->
+						<p class="lead">
+							Structural Steel Detailer and CAD Technician based in Houston,
+							Texas. I create Tekla models, fabrication drawings, and project
+							documentation for structural steel construction.
+						</p>
+
+						<!-- EDIT: icon-only links. Same addresses as the Contact section below. -->
+						<div class="contact-links">
+							<a
+								class="icon-link"
+								href="https://github.com/dongs-network"
+								target="_blank"
+								rel="noopener"
+								aria-label="GitHub"
+								title="GitHub"
+							>
+								<svg class="brand-icon" viewBox="0 0 16 16" aria-hidden="true">
+									<path
+										d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+									/>
+								</svg>
+							</a>
+							<a
+								class="icon-link"
+								href="https://www.linkedin.com/in/kenjijumalon/"
+								target="_blank"
+								rel="noopener"
+								aria-label="LinkedIn"
+								title="LinkedIn"
+							>
+								<svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+									<path
+										d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"
+									/>
+								</svg>
+							</a>
+							<a
+								class="icon-link"
+								href="mailto:jumskenji@gmail.com"
+								aria-label="Email"
+								title="Email"
+							>
+								<svg viewBox="0 0 24 24" aria-hidden="true">
+									<rect x="2" y="4" width="20" height="16" rx="2" />
+									<polyline points="22 6 12 13 2 6" />
+								</svg>
+							</a>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- ========================================================
+         2. PROJECTS
+         The first project sits in the Featured spot. Clicking a card below swaps it into
+         Featured, and the old featured project takes that card's place (js/main.js).
+
+         Every project uses the SAME block, so copying one is all it takes to add a project:
+           <article class="project"> … </article>
+         Parts of each block:
+           .project-image  → image (also opens the full-size image when featured)
+           .project-kind   → small label
+           h3              → title
+           .project-desc   → description (cards show the first 3 lines)
+           .tools          → tool tags
+           .view-btn       → "View Project" link to the GitHub repo. Leave href="#" to hide the button.
+         ======================================================== -->
+			<section id="projects">
+				<div class="container">
+					<h2 class="section-title">Featured Project</h2>
+					<!-- EDIT (DRAFT): intro -->
+					<p class="section-intro">
+						Work from one Tekla Structures practice model: a two-level steel
+						frame taken from 3D model to assembly and single-part shop drawings.
+						Click any card below to feature it.
+					</p>
+
+					<div class="featured-slot" id="featuredSlot">
+						<!-- PROJECT 1 (featured when the page opens) -->
+						<article class="project">
+							<a
+								class="project-image"
+								href="assets/images/bracing-br4.jpg"
+								target="_blank"
+								rel="noopener"
+							>
+								<img
+									src="assets/images/bracing-br4.jpg"
+									alt="Tekla assembly drawing for bracing Br/4 with end details and dimensions"
+									loading="lazy"
+								/>
+							</a>
+							<div class="project-body">
+								<span class="project-kind">Assembly drawing</span>
+								<!-- EDIT (DRAFT): title, description, tools -->
+								<h3>Bracing Drawing: Br/4</h3>
+								<p class="project-desc">
+									Tekla Structures assembly drawing with fabrication dimensions,
+									section views, and material data.
+								</p>
+								<ul class="tools">
+									<li>Tekla Structures</li>
+									<li>Assembly drawing</li>
+								</ul>
+								<!-- EDIT: repo link, e.g. https://github.com/dongs-network/bracing-drawing -->
+								<a
+									class="btn view-btn"
+									href="https://github.com/dongs-network"
+									target="_blank"
+									rel="noopener"
+									>View Project →</a
+								>
+							</div>
+						</article>
+					</div>
+
+					<div class="grid grid-3" id="projectGrid">
+						<!-- PROJECT 2 -->
+						<article class="project">
+							<a
+								class="project-image"
+								href="assets/images/model-3d.jpg"
+								target="_blank"
+								rel="noopener"
+							>
+								<img
+									src="assets/images/model-3d.jpg"
+									alt="3D Tekla Structures model of a two-level steel frame with columns, beams, rafters, and bracing"
+									loading="lazy"
+								/>
+							</a>
+							<div class="project-body">
+								<span class="project-kind">3D model</span>
+								<h3>Steel Frame Model</h3>
+								<p class="project-desc">
+									Structural steel frame modeled in Tekla Structures.
+								</p>
+								<ul class="tools">
+									<li>Tekla Structures</li>
+									<li>3D modeling</li>
+								</ul>
+								<!-- Extra images: a strip shown when this project is featured. Copy a <button> line to add one. -->
+								<div class="thumbs" aria-label="More images">
+									<button
+										type="button"
+										class="thumb"
+										data-full="assets/images/model-3d.jpg"
+										data-alt="3D Tekla Structures model of a two-level steel frame with columns, beams, rafters, and bracing"
+										title="3D model"
+									>
+										<img
+											src="assets/images/model-3d.jpg"
+											alt="3D model"
+											loading="lazy"
+										/>
+									</button>
+									<button
+										type="button"
+										class="thumb"
+										data-full="assets/images/ga-drawing.jpg"
+										data-alt="General arrangement drawing of the steel frame with 3D view, plan, and elevations"
+										title="GA drawing"
+									>
+										<img
+											src="assets/images/ga-drawing.jpg"
+											alt="GA drawing"
+											loading="lazy"
+										/>
+									</button>
+								</div>
+								<a
+									class="btn view-btn"
+									href="https://github.com/dongs-network"
+									target="_blank"
+									rel="noopener"
+									>View Project →</a
+								>
+							</div>
+						</article>
+
+						<!-- PROJECT 3 -->
+						<article class="project">
+							<a
+								class="project-image"
+								href="assets/images/beam-b2.jpg"
+								target="_blank"
+								rel="noopener"
+							>
+								<img
+									src="assets/images/beam-b2.jpg"
+									alt="Tekla assembly drawing for beam B/2 with bolt hole dimensions and section views"
+									loading="lazy"
+								/>
+							</a>
+							<div class="project-body">
+								<span class="project-kind">Assembly drawings</span>
+								<h3>Beam, Column &amp; Rafter Drawings</h3>
+								<p class="project-desc">
+									Assembly drawings for beams, columns, rafters, and bracing
+									members.
+								</p>
+								<ul class="tools">
+									<li>Tekla Structures</li>
+									<li>Shop drawings</li>
+								</ul>
+								<!-- Extra images: a strip shown when this project is featured. Copy a <button> line to add one. -->
+								<div class="thumbs" aria-label="More images">
+									<button
+										type="button"
+										class="thumb"
+										data-full="assets/images/beam-b2.jpg"
+										data-alt="Tekla assembly drawing for beam B/2 with bolt hole dimensions and section views"
+										title="Beam B/2"
+									>
+										<img
+											src="assets/images/beam-b2.jpg"
+											alt="Beam B/2"
+											loading="lazy"
+										/>
+									</button>
+									<button
+										type="button"
+										class="thumb"
+										data-full="assets/images/column-p1.jpg"
+										data-alt="Tekla assembly drawing for column P/1 with hole pattern and dimensions"
+										title="Column P/1"
+									>
+										<img
+											src="assets/images/column-p1.jpg"
+											alt="Column P/1"
+											loading="lazy"
+										/>
+									</button>
+									<button
+										type="button"
+										class="thumb"
+										data-full="assets/images/column-c8.jpg"
+										data-alt="Tekla assembly drawing for column C/8 with connection plates and dimensions"
+										title="Column C/8"
+									>
+										<img
+											src="assets/images/column-c8.jpg"
+											alt="Column C/8"
+											loading="lazy"
+										/>
+									</button>
+									<button
+										type="button"
+										class="thumb"
+										data-full="assets/images/rafter-r2.jpg"
+										data-alt="Tekla assembly drawing for rafter R/2 with end views and dimensions"
+										title="Rafter R/2"
+									>
+										<img
+											src="assets/images/rafter-r2.jpg"
+											alt="Rafter R/2"
+											loading="lazy"
+										/>
+									</button>
+								</div>
+								<a
+									class="btn view-btn"
+									href="https://github.com/dongs-network"
+									target="_blank"
+									rel="noopener"
+									>View Project →</a
+								>
+							</div>
+						</article>
+
+						<!-- PROJECT 4 -->
+						<article class="project">
+							<a
+								class="project-image"
+								href="assets/images/endplate-1002.jpg"
+								target="_blank"
+								rel="noopener"
+							>
+								<img
+									src="assets/images/endplate-1002.jpg"
+									alt="Tekla single-part drawing for endplate 1002 with six holes and dimensions"
+									loading="lazy"
+								/>
+							</a>
+							<div class="project-body">
+								<span class="project-kind">Single-part drawing</span>
+								<h3>Endplate 1002</h3>
+								<p class="project-desc">
+									Fabrication drawing for a steel end plate with hole layout and
+									dimensions.
+								</p>
+								<ul class="tools">
+									<li>Tekla Structures</li>
+									<li>Part drawing</li>
+								</ul>
+								<a
+									class="btn view-btn"
+									href="https://github.com/dongs-network"
+									target="_blank"
+									rel="noopener"
+									>View Project →</a
+								>
+							</div>
+						</article>
+					</div>
+				</div>
+			</section>
+
+			<!-- ========================================================
+         3. INTERESTS
+         Works like Projects, at a smaller size: the first interest sits in the featured spot;
+         clicking a card swaps it in. Copy a whole <article class="interest"> block to add one.
+         ======================================================== -->
+			<section class="band" id="interests">
+				<div class="container">
+					<h2 class="section-title">Interests</h2>
+					<!-- EDIT (DRAFT): one-line intro and the four descriptions -->
+					<p class="section-intro">
+						Skills I'm building alongside detailing work. Click a card to see
+						more.
+					</p>
+
+					<div class="featured-slot interest-slot" id="interestSlot">
+						<!-- INTEREST 1 -->
+						<article class="interest">
+							<!-- When you have work to show: replace the "under-construction" (Coming soon) box with
+                 <a class="interest-image" href="assets/images/FILE.jpg" target="_blank" rel="noopener"><img src="assets/images/FILE.jpg" alt="DESCRIBE"></a>
+                 and change the status text. -->
+							<div class="under-construction"><span>Coming soon</span></div>
+							<div class="interest-body">
+								<span class="interest-icon"
+									><svg viewBox="0 0 24 24" aria-hidden="true">
+										<path
+											d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"
+										/>
+										<circle cx="12" cy="10" r="2.5" /></svg
+								></span>
+								<h3>GIS &amp; Mapping</h3>
+								<p>Future GIS mapping and spatial analysis projects.</p>
+								<span class="status">Coming soon</span>
+							</div>
+						</article>
+					</div>
+
+					<div class="grid grid-3" id="interestGrid">
+						<!-- INTEREST 2 -->
+						<article class="interest">
+							<!-- When you have work to show: replace the "under-construction" (Coming soon) box with
+                 <a class="interest-image" href="assets/images/FILE.jpg" target="_blank" rel="noopener"><img src="assets/images/FILE.jpg" alt="DESCRIBE"></a>
+                 and change the status text. -->
+							<div class="under-construction"><span>Coming soon</span></div>
+							<div class="interest-body">
+								<span class="interest-icon"
+									><svg viewBox="0 0 24 24" aria-hidden="true">
+										<polyline points="16 18 22 12 16 6" />
+										<polyline points="8 6 2 12 8 18" /></svg
+								></span>
+								<h3>Python</h3>
+								<p>Learning Python for automation and data workflows.</p>
+								<span class="status">Coming soon</span>
+							</div>
+						</article>
+						<!-- INTEREST 3 -->
+						<article class="interest">
+							<!-- When you have work to show: replace the "under-construction" (Coming soon) box with
+                 <a class="interest-image" href="assets/images/FILE.jpg" target="_blank" rel="noopener"><img src="assets/images/FILE.jpg" alt="DESCRIBE"></a>
+                 and change the status text. -->
+							<div class="under-construction"><span>Coming soon</span></div>
+							<div class="interest-body">
+								<span class="interest-icon"
+									><svg viewBox="0 0 24 24" aria-hidden="true">
+										<ellipse cx="12" cy="5" rx="8" ry="3" />
+										<path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5" />
+										<path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></svg
+								></span>
+								<h3>SQL &amp; Data Analytics</h3>
+								<p>Learning SQL for querying and organizing data.</p>
+								<span class="status">Coming soon</span>
+							</div>
+						</article>
+						<!-- INTEREST 4 -->
+						<article class="interest">
+							<!-- When you have work to show: replace the "under-construction" (Coming soon) box with
+                 <a class="interest-image" href="assets/images/FILE.jpg" target="_blank" rel="noopener"><img src="assets/images/FILE.jpg" alt="DESCRIBE"></a>
+                 and change the status text. -->
+							<div class="under-construction"><span>Coming soon</span></div>
+							<div class="interest-body">
+								<span class="interest-icon"
+									><svg viewBox="0 0 24 24" aria-hidden="true">
+										<line x1="4" y1="20" x2="20" y2="20" />
+										<rect x="5" y="11" width="3" height="9" />
+										<rect x="10.5" y="6" width="3" height="14" />
+										<rect x="16" y="14" width="3" height="6" /></svg
+								></span>
+								<h3>Manufacturing Analytics</h3>
+								<p>Exploring production and inventory data analysis.</p>
+								<span class="status">Coming soon</span>
+							</div>
+						</article>
+					</div>
+				</div>
+			</section>
+
+			<!-- ========================================================
+         5. CONTACT (hero-style background with link buttons)
+         Background image: change "ga-drawing.jpg" in css/styles.css (search "CONTACT HERO").
+         ======================================================== -->
+			<section class="contact-hero" id="contact">
+				<div class="container contact-inner">
+					<h2 class="section-title">Let's work together</h2>
+					<!-- EDIT (DRAFT): what work you're looking for -->
+					<p class="contact-intro">
+						Open to structural steel detailing, drafting, estimating, and
+						coordination roles. Based in Houston, Texas.
+					</p>
+
+					<!-- EDIT: same addresses as the icon links at the top -->
+					<div class="contact-buttons">
+						<a class="btn" href="mailto:jumskenji@gmail.com">
+							<svg viewBox="0 0 24 24" aria-hidden="true">
+								<rect x="2" y="4" width="20" height="16" rx="2" />
+								<polyline points="22 6 12 13 2 6" />
+							</svg>
+							Email
+						</a>
+						<a
+							class="btn btn-ghost"
+							href="https://www.linkedin.com/in/kenjijumalon/"
+							target="_blank"
+							rel="noopener"
+						>
+							<svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+								<path
+									d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"
+								/>
+							</svg>
+							LinkedIn
+						</a>
+						<a
+							class="btn btn-ghost"
+							href="https://github.com/dongs-network"
+							target="_blank"
+							rel="noopener"
+						>
+							<svg class="brand-icon" viewBox="0 0 16 16" aria-hidden="true">
+								<path
+									d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+								/>
+							</svg>
+							GitHub
+						</a>
+						<!-- ASSET (optional): résumé. Add assets/docs/resume.pdf (no home address or phone),
+               then remove the comment marks around this button.
+          <a class="btn btn-ghost" href="assets/docs/resume.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="14 3 14 9 20 9"/><line x1="12" y1="12" x2="12" y2="18"/><polyline points="9 15 12 18 15 15"/></svg>
+            Résumé
+          </a>
+          --></div>
+				</div>
+			</section>
+		</main>
+
+		<!-- ========================================================
+       FOOTER (centered): copyright, back to top
+       ======================================================== -->
+		<footer>
+			<div class="container footer-inner">
+				<!-- EDIT: footer text. The year updates automatically. -->
+				<p>© <span id="year">2026</span> Kenji Jumalon</p>
+				<a class="back-top" href="#home">Back to top ↑</a>
+			</div>
+		</footer>
+	</body>
+</html>
