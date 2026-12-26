@@ -385,3 +385,29 @@ footer a:hover { opacity: 1; text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- Project report (takeoff summary, featured only) ---------- */
+#projectGrid { margin-top: 28px; }
+.report { display: none; }
+.featured-slot .report {
+  display: block; margin: 0 0 26px; padding: 20px 22px; border-radius: 12px;
+  border: 1px solid var(--border); background: color-mix(in srgb, var(--text) 4%, transparent); max-width: 720px;
+}
+.report h4 { margin: 0 0 4px; font-family: var(--font-head); font-size: 1rem; }
+.report-total { margin: 0 0 14px; color: var(--muted); font-size: .92rem; }
+.report-total strong { color: var(--text); }
+.bars { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; }
+.bars li { display: grid; grid-template-columns: minmax(0, 13em) minmax(0, 1fr) 6.5em; gap: 10px; align-items: center; font-size: .85rem; }
+.bar-label { color: var(--muted); }
+.bar { height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--text) 10%, transparent); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 5px; background: var(--accent); }
+.bar-val { text-align: right; font-variant-numeric: tabular-nums; }
+.report-links { margin: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .9rem; font-weight: 600; }
+.report-links a { color: var(--accent-ink); }
+.report-pending { color: var(--muted); font-weight: 500; }
+@media (max-width: 560px) {
+  .bars li { grid-template-columns: minmax(0, 1fr) 6em; }
+  .bars .bar { grid-column: 1 / -1; grid-row: 2; }
+}
+/* Keep every card image the same height, whatever the picture's shape */
+.project-image, .interest-image { min-height: 0; overflow: hidden; }
